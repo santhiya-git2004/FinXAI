@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+:root {
+  --background: #020713;
+  --foreground: #f8fafc;
+  --panel: rgba(255, 255, 255, 0.055);
+  --panel-strong: rgba(255, 255, 255, 0.085);
+  --line: rgba(255, 255, 255, 0.11);
+  --cyan-glow: rgba(34, 211, 238, 0.22);
+  --violet-glow: rgba(167, 139, 250, 0.18);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-manrope: var(--font-manrope);
+  --animate-accordion-down: accordion-down 0.25s ease-out;
+  --animate-accordion-up: accordion-up 0.25s ease-out;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+  max-width: 100%;
+  overflow-x: clip;
+  scroll-padding-top: 6rem;
+  scroll-behavior: smooth;
+  text-rendering: geometricPrecision;
+}
+
+body {
+  min-height: 100vh;
+  max-width: 100%;
+  overflow-x: hidden;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+main {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+section,
+header,
+footer {
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.28);
+  color: white;
+}
+
+.premium-section {
+  position: relative;
+  margin-inline: auto;
+  width: min(100%, 84rem);
+  padding: clamp(3rem, 4.6vw, 5.25rem) 1.5rem;
+}
+
+.section-kicker {
+  color: rgb(165 243 252);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hairline {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  height: 1px;
+  width: 100%;
+}
+
+.glass-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-sheen::before {
+  background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.12), transparent 72%);
+  content: "";
+  height: 140%;
+  left: -70%;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  top: -20%;
+  transform: rotate(12deg);
+  transition: left 0.7s ease, opacity 0.7s ease;
+  width: 52%;
+}
+
+.glass-sheen:hover::before {
+  left: 118%;
+  opacity: 1;
+}
+
+.reveal-soft {
+  animation: reveal-soft 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+.float-slower {
+  animation: float-slower 9s ease-in-out infinite;
+}
+
+.scan-line {
+  background: linear-gradient(180deg, transparent, rgba(34, 211, 238, 0.22), transparent);
+  height: 20%;
+  left: 0;
+  opacity: 0.25;
+  position: absolute;
+  right: 0;
+  top: -30%;
+  animation: scan-line 7.5s ease-in-out infinite;
+}
+
+.noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+@media (min-width: 1024px) {
+  .premium-section {
+    padding-inline: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .premium-section {
+    padding-block: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@keyframes reveal-soft {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes float-slower {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(0, 14px, 0) rotate(1deg);
+  }
+}
+
+@keyframes scan-line {
+  0% {
+    top: -30%;
+  }
+  55%,
+  100% {
+    top: 105%;
+  }
+}
